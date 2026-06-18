@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIITAPS Graphics Paper</title>
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #d32f2f;
+            --accent-color: #388e3c;
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-top: 6px solid var(--primary-color);
+        }
+
+        .logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .test-info {
+            font-size: 14px;
+            color: #666;
+            background: #eee;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Registration Form */
+        .registration-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="tel"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Section Dividers */
+        .section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin: 30px 0 20px 0;
+            font-size: 18px;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            transition: transform 0.2s, opacity 0.3s;
+            position: relative;
+        }
+
+        .question-card.disabled {
+            opacity: 0.75;
+            background-color: #f9f9f9;
+            pointer-events: none;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f0f3ff;
+            border-color: #b3e5fc;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit-q {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-submit-q:hover {
+            background-color: #0d1b60;
+        }
+
+        .btn-submit-q:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .action-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn-end-exam {
+            background-color: var(--secondary-color);
+            color: white;
+            font-size: 18px;
+            padding: 15px 40px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(211,47,47,0.3);
+        }
+
+        .btn-end-exam:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Results Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 20px 0;
+        }
+
+        .student-details {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .student-details p {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .pass { background-color: var(--accent-color); }
+        .fail { background-color: var(--secondary-color); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="image_1b196a.jpg" alt="NIITAPS Logo" class="logo">
+        <h1>National Institute of Information Technology & Professional Studies (NIITAPS)</h1>
+        <h2>Graphics Paper</h2>
+        <div class="test-info">Total Marks: 50 | Duration: 1 Mark Each</div>
+    </header>
+
+    <div class="registration-card" id="registrationForm">
+        <div class="form-group">
+            <label for="studentName">Student Full Name *</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+            <label for="studentMobile">Mobile Number *</label>
+            <input type="tel" id="studentMobile" placeholder="Enter your 10-digit mobile number" required>
+        </div>
+    </div>
+
+    <div id="quiz-wrapper">
+        
+        <div class="section-title">Photoshop MCQs (1-13)</div>
+        <div id="photoshop-questions"></div>
+
+        <div class="section-title">Illustrator MCQs (14-26)</div>
+        <div id="illustrator-questions"></div>
+
+        <div class="section-title">InDesign MCQs (27-38)</div>
+        <div id="indesign-questions"></div>
+
+        <div class="section-title">CorelDRAW MCQs (39-50)</div>
+        <div id="coreldraw-questions"></div>
+
+    </div>
+
+    <div class="action-container">
+        <button type="button" class="btn btn-end-exam" onclick="evaluateExam()">End Exam</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="resultModal">
+    <div class="modal-content">
+        <h2>Performance Report Card</h2>
+        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+        
+        <div class="student-details">
+            <p><strong>Name:</strong> <span id="resName"></span></p>
+            <p><strong>Mobile:</strong> <span id="resMobile"></span></p>
+        </div>
+
+        <p style="font-size: 18px; color: #555;">Your Final Score</p>
+        <div class="result-score" id="resScore">00 / 50</div>
+        
+        <div id="resBadge" class="status-badge"></div>
+        
+        <button type="button" class="btn btn-submit-q" style="margin-top: 25px; padding: 12px 30px;" onclick="window.location.reload()">Restart Quiz</button>
+    </div>
+</div>
+
+<script>
+    // System Data Repository (Mapped securely to document indices & key validation metrics)
+    const quizDatabase = [
+        // Photoshop Block (1-13)
+        { id: 1, category: "photoshop", q: "Which Photoshop tool is used to remove unwanted objects from an image?", options: ["Move Tool", "Healing Brush Tool", "Gradient Tool", "Pen Tool"], ans: "B" },
+        { id: 2, category: "photoshop", q: "What is the shortcut key for creating a new layer in Photoshop?", options: ["Ctrl + J", "Ctrl + N", "Ctrl + Shift + N", "Ctrl + L"], ans: "C" },
+        { id: 3, category: "photoshop", q: "Which file format preserves layers in Photoshop?", options: ["JPG", "PNG", "PSD", "GIF"], ans: "C" },
+        { id: 4, category: "photoshop", q: "Which tool is best for creating precise paths and selections?", options: ["Brush Tool", "Pen Tool", "Eraser Tool", "Clone Stamp Tool"], ans: "B" },
+        { id: 5, category: "photoshop", q: "What does DPI stand for?", options: ["Digital Pixel Image", "Dots Per Inch", "Data Per Image", "Display Pixel Index"], ans: "B" },
+        { id: 6, category: "photoshop", q: "Which adjustment is used to correct image brightness and contrast?", options: ["Levels", "Crop", "Liquify", "Blur"], ans: "A" },
+        { id: 7, category: "photoshop", q: "What is the purpose of Layer Masks?", options: ["Delete part of an image permanently", "Hide or reveal parts of a layer non-destructively", "Merge layers", "Create shapes"], ans: "B" },
+        { id: 8, category: "photoshop", q: "Which shortcut duplicates a selected layer?", options: ["Ctrl + D", "Ctrl + J", "Ctrl + E", "Ctrl + Shift + D"], ans: "B" },
+        { id: 9, category: "photoshop", q: "Which color mode is mainly used for print designs?", options: ["RGB", "LAB", "CMYK", "Grayscale"], ans: "C" },
+        { id: 10, category: "photoshop", q: "Which tool is used to sample colors from an image?", options: ["Eyedropper Tool", "Brush Tool", "Clone Tool", "Pen Tool"], ans: "A" },
+        { id: 11, category: "photoshop", q: "Smart Objects allow:", options: ["Permanent editing only", "Non-destructive transformations", "Image compression", "Text formatting"], ans: "B" },
+        { id: 12, category: "photoshop", q: "Which panel manages layers?", options: ["Channels Panel", "History Panel", "Layers Panel", "Properties Panel"], ans: "C" },
+        { id: 13, category: "photoshop", q: "What is the shortcut for Free Transform?", options: ["Ctrl + T", "Ctrl + F", "Ctrl + M", "Ctrl + Shift + T"], ans: "A" },
+
+        // Illustrator Block (14-26)
+        { id: 14, category: "illustrator", q: "Adobe Illustrator is primarily used for:", options: ["Video Editing", "Raster Graphics", "Vector Graphics", "Audio Editing"], ans: "C" },
+        { id: 15, category: "illustrator", q: "Which tool is used to create vector paths?", options: ["Pen Tool", "Brush Tool", "Crop Tool", "Blur Tool"], ans: "A" },
+        { id: 16, category: "illustrator", q: "What is the advantage of vector graphics?", options: ["Smaller colors", "Unlimited scaling without quality loss", "Faster printing only", "Better video output"], ans: "B" },
+        { id: 17, category: "illustrator", q: "Which file format is native to Illustrator?", options: ["PSD", "AI", "INDD", "CDR"], ans: "B" },
+        { id: 18, category: "illustrator", q: "Which panel is used to manage artboards?", options: ["Layers Panel", "Artboards Panel", "Properties Panel", "Stroke Panel"], ans: "B" },
+        { id: 19, category: "illustrator", q: "Which tool creates perfect circles and rectangles?", options: ["Shape Tools", "Knife Tool", "Blend Tool", "Width Tool"], ans: "A" },
+        { id: 20, category: "illustrator", q: "Pathfinder is used for:", options: ["Coloring objects", "Combining and modifying shapes", "Exporting files", "Printing"], ans: "B" },
+        { id: 21, category: "illustrator", q: "Which shortcut groups selected objects?", options: ["Ctrl + G", "Ctrl + U", "Ctrl + P", "Ctrl + Shift + G"], ans: "A" },
+        { id: 22, category: "illustrator", q: "What does the Direct Selection Tool do?", options: ["Selects entire objects", "Selects anchor points and path segments", "Creates gradients", "Rotates objects"], ans: "B" },
+        { id: 23, category: "illustrator", q: "Which tool helps create smooth transitions between shapes?", options: ["Mesh Tool", "Blend Tool", "Eraser Tool", "Width Tool"], ans: "B" },
+        { id: 24, category: "illustrator", q: "What does the Stroke panel control?", options: ["Object alignment", "Path appearance and thickness", "Layers", "Colors only"], ans: "B" },
+        { id: 25, category: "illustrator", q: "Which feature converts text into editable vector shapes?", options: ["Expand Appearance", "Create Outlines", "Pathfinder", "Blend"], ans: "B" },
+        { id: 26, category: "illustrator", q: "Illustrator artwork is based on:", options: ["Pixels", "Vectors and mathematical paths", "Frames", "Layers only"], ans: "B" },
+
+        // InDesign Block (27-38)
+        { id: 27, category: "indesign", q: "Adobe InDesign is mainly used for:", options: ["Photo Editing", "Logo Design", "Page Layout and Publishing", "Video Editing"], ans: "C" },
+        { id: 28, category: "indesign", q: "Which file format is native to InDesign?", options: ["AI", "PSD", "INDD", "CDR"], ans: "C" },
+        { id: 29, category: "indesign", q: "What are Master Pages used for?", options: ["Image Editing", "Applying consistent layouts across pages", "Creating logos", "Exporting PDFs"], ans: "B" },
+        { id: 30, category: "indesign", q: "Which panel manages text styles?", options: ["Paragraph Styles Panel", "Stroke Panel", "Layers Panel", "Effects Panel"], ans: "A" },
+        { id: 31, origin: "InDesign", id: 31, category: "indesign", q: "What is the purpose of a bleed area?", options: ["Add page numbers", "Prevent white edges after trimming", "Create hyperlinks", "Insert images"], ans: "B" },
+        { id: 32, category: "indesign", q: "Which feature automatically flows text across pages?", options: ["Smart Text Reflow", "Pathfinder", "Warp Text", "Clipping Mask"], ans: "A" },
+        { id: 33, category: "indesign", q: "Which shortcut places an image into a document?", options: ["Ctrl + O", "Ctrl + D", "Ctrl + I", "Ctrl + P"], ans: "B" },
+        { id: 34, category: "indesign", q: "What is a slug area used for?", options: ["Final artwork only", "Printer instructions and notes", "Cropping images", "Adding effects"], ans: "B" },
+        { id: 35, category: "indesign", q: "Which panel helps organize document pages?", options: ["Pages Panel", "Links Panel", "Layers Panel", "Effects Panel"], ans: "A" },
+        { id: 36, category: "indesign", q: "Which color mode is preferred for professional printing?", options: ["RGB", "CMYK", "Indexed", "Bitmap"], ans: "B" },
+        { id: 37, category: "indesign", q: "Preflight in InDesign is used to:", options: ["Draw shapes", "Check document errors before output", "Apply effects", "Create styles"], ans: "B" },
+        { id: 38, category: "indesign", q: "Which export format is most commonly used for printing?", options: ["PNG", "JPG", "PDF", "GIF"], ans: "C" },
+
+        // CorelDRAW Block (39-50)
+        { id: 39, category: "coreldraw", q: "CorelDRAW is primarily a:", options: ["Video Editing Software", "Vector Graphics Software", "Audio Editing Software", "3D Software"], ans: "B" },
+        { id: 40, category: "coreldraw", q: "What is the native file format of CorelDRAW?", options: ["AI", "PSD", "CDR", "INDD"], ans: "C" },
+        { id: 41, category: "coreldraw", q: "Which tool is used to draw freehand lines?", options: ["Freehand Tool", "Shape Tool", "Crop Tool", "Zoom Tool"], ans: "A" },
+        { id: 42, category: "coreldraw", q: "Which tool edits nodes in a vector object?", options: ["Pick Tool", "Shape Tool", "Text Tool", "Fill Tool"], ans: "B" },
+        { id: 43, category: "coreldraw", q: "What does the Pick Tool do?", options: ["Creates shapes", "Selects and transforms objects", "Adds effects", "Draws curves"], ans: "B" },
+        { id: 44, category: "coreldraw", q: "Which feature combines objects into one shape?", options: ["Weld", "Crop", "Clone", "Outline"], ans: "A" },
+        { id: 45, category: "coreldraw", q: "Which tool is used to add text in CorelDRAW?", options: ["Shape Tool", "Text Tool", "Zoom Tool", "Knife Tool"], ans: "B" },
+        { id: 46, category: "coreldraw", q: "What is the purpose of PowerClip?", options: ["Convert text to curves", "Place objects inside another object", "Print documents", "Create tables"], ans: "B" },
+        { id: 47, category: "coreldraw", q: "Which color model is commonly used for print production?", options: ["RGB", "CMYK", "HSB", "LAB"], ans: "B" },
+        { id: 48, category: "coreldraw", q: "Which tool creates artistic and calligraphic strokes?", options: ["Artistic Media Tool", "Shape Tool", "Zoom Tool", "Fill Tool"], ans: "A" },
+        { id: 49, category: "coreldraw", q: "What is the shortcut key to group objects in CorelDRAW?", options: ["Ctrl + G", "Ctrl + Shift + G", "Ctrl + D", "Ctrl + E"], ans: "A" },
+        { id: 50, category: "coreldraw", q: "CorelDRAW is widely used for:", options: ["Web Hosting", "Signage, Printing, and Vector Design", "Video Production", "Database Management"], ans: "B" }
+    ];
+
+    // Tracking objects to accurately manage running scores
+    let finalScores = {};
+
+    // Initialization routine to generate the UI components dynamically
+    function buildQuizEngine() {
+        quizDatabase.forEach((item) => {
+            const containerId = `${item.category}-questions`;
+            const parentElement = document.getElementById(containerId);
+
+            // Constructing DOM layout for each card
+            const qCard = document.createElement('div');
+            qCard.className = 'question-card';
+            qCard.id = `q-card-${item.id}`;
+
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerText = `${item.id}. ${item.q}`;
+            qCard.appendChild(qText);
+
+            const optionsWrap = document.createElement('div');
+            optionsWrap.className = 'options-container';
+
+            const alphaMap = ['A', 'B', 'C', 'D'];
+            item.options.forEach((opt, idx) => {
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q-${item.id}`;
+                radio.value = alphaMap[idx];
+                
+                label.appendChild(radio);
+                label.append(` ${alphaMap[idx]}. ${opt}`);
+                optionsWrap.appendChild(label);
+            });
+            qCard.appendChild(optionsWrap);
+
+            // Append validation controller action mechanism
+            const actionBtn = document.createElement('button');
+            actionBtn.type = "button";
+            actionBtn.className = 'btn btn-submit-q';
+            actionBtn.id = `btn-sub-${item.id}`;
+            actionBtn.innerText = 'Submit';
+            actionBtn.onclick = () => commitQuestionChoice(item.id, item.ans);
+            
+            qCard.appendChild(actionBtn);
+            parentElement.appendChild(qCard);
+        });
+    }
+
+    // Commits choice and disables input interactivity for that question card
+    function commitQuestionChoice(questionId, correctAlpha) {
+        const selectedRadio = document.querySelector(`input[name="q-${questionId}"]:checked`);
+        
+        if (!selectedRadio) {
+            alert("Please select an option before submitting this question.");
+            return;
+        }
+
+        // Process runtime score tracking
+        const userChoice = selectedRadio.value;
+        finalScores[questionId] = (userChoice === correctAlpha) ? 1 : 0;
+
+        // Visual lock down execution
+        const targetCard = document.getElementById(`q-card-${questionId}`);
+        targetCard.classList.add('disabled');
+        
+        const cardInputs = targetCard.querySelectorAll('input');
+        cardInputs.forEach(input => input.disabled = true);
+
+        document.getElementById(`btn-sub-${questionId}`).disabled = true;
+    }
+
+    // Core validation process mapping fields to display aggregate execution states
+    function evaluateExam() {
+        const nameInput = document.getElementById('studentName').value.trim();
+        const mobileInput = document.getElementById('studentMobile').value.trim();
+
+        if (!nameInput || !mobileInput) {
+            alert("Mandatory Verification Alert: Name and Mobile Number details are required prior to terminating your session.");
+            document.getElementById('registrationForm').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        // Aggregate structural computation over keyspace array
+        let overallMarkAccumulator = 0;
+        quizDatabase.forEach(item => {
+            if(finalScores[item.id] !== undefined) {
+                overallMarkAccumulator += finalScores[item.id];
+            }
+        });
+
+        // Set dynamic presentation values onto DOM elements
+        document.getElementById('resName').innerText = nameInput;
+        document.getElementById('resMobile').innerText = mobileInput;
+        document.getElementById('resScore').innerText = `${overallMarkAccumulator} / 50`;
+
+        const badgeElement = document.getElementById('resBadge');
+        if (overallMarkAccumulator >= 20) {
+            badgeElement.innerText = "PASS";
+            badgeElement.className = "status-badge pass";
+        } else {
+            badgeElement.innerText = "FAIL";
+            badgeElement.className = "status-badge fail";
+        }
+
+        // Render report card window visible overlay
+        document.getElementById('resultModal').style.display = 'flex';
+    }
+
+    // Automatically initialize operational stack lifecycle loop execution
+    window.onload = buildQuizEngine;
+</script>
+
+</body>
+</html>
